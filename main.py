@@ -42,6 +42,8 @@ def check_review():
         problems.append(
             f"review is {len(REVIEW)} chars, over the {MAX_CHARS} cap"
         )
+    if not text.startswith("One star."):
+        problems.append("review must open with its one-star rating")
     if problems:
         raise SystemExit("invalid review: " + "; ".join(problems))
 
